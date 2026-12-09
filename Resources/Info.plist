@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key>
+    <string>en</string>
+    <key>CFBundleDisplayName</key>
+    <string>Steer</string>
+    <key>CFBundleExecutable</key>
+    <string>Steer</string>
+    <key>CFBundleIconFile</key>
+    <string>AppIcon</string>
+    <key>CFBundleIdentifier</key>
+    <string>com.chucklee.steer</string>
+    <key>CFBundleInfoDictionaryVersion</key>
+    <string>6.0</string>
+    <key>CFBundleName</key>
+    <string>Steer</string>
+    <key>CFBundlePackageType</key>
+    <string>APPL</string>
+    <key>CFBundleShortVersionString</key>
+    <string>1.2.0</string>
+    <key>CFBundleVersion</key>
+    <string>3</string>
+    <key>LSMinimumSystemVersion</key>
+    <string>14.0</string>
+    <key>LSApplicationCategoryType</key>
+    <string>public.app-category.utilities</string>
+    <key>NSHighResolutionCapable</key>
+    <true/>
+    <key>NSMotionUsageDescription</key>
+    <string>Steer reads live motion sensor telemetry from your AirPods Max and AirPods Pro to control your cursor, clicks, scrolling, and steering smoothly.</string>
+    <key>NSBluetoothAlwaysUsageDescription</key>
+    <string>Steer checks your paired Bluetooth devices (AirPods Max, AirPods Pro, and Magic Mouse) to detect connected controllers automatically.</string>
+    <key>NSCameraUsageDescription</key>
+    <string>Steer uses your Mac camera locally on-device with Apple Vision hand tracking to let you air-type accurately on the compact bottom keyboard overlay.</string>
+</dict>
+</plist>
