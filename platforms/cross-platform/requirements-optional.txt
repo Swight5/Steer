@@ -1,0 +1,6 @@
+# Optional extras for Steer Cross-Platform Companion
+# Note: UDP IMU Bridge + Windows native SendInput require ZERO external packages!
+# Install these only if you want Webcam Optical Air Cursor or direct BLE IMU support:
+opencv-python>=4.9.0
+mediapipe>=0.10.14
+bleak>=0.22.0

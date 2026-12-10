@@ -28,15 +28,14 @@ public struct UtilityIdea: Identifiable, Hashable, Sendable {
 }
 
 public enum UtilityCatalog {
-    public static let allIdeas: [UtilityIdea] = airPodsMaxIdeas + airPodsProIdeas + magicMouseIdeas
+    public static let allIdeas: [UtilityIdea] = airPodsMaxIdeas + airPodsProIdeas + magicMouseIdeas + appleEcosystemIdeas
 
     public static func ideas(for device: SteerDeviceKind) -> [UtilityIdea] {
         switch device {
         case .airPodsMax: return airPodsMaxIdeas
         case .airPodsPro: return airPodsProIdeas
         case .magicMouse: return magicMouseIdeas
-        case .hybrid:
-            return allIdeas.filter { $0.liveMode == .hybridAirMouse || $0.title.localizedCaseInsensitiveContains("Hybrid") }
+        case .hybrid: return appleEcosystemIdeas
         }
     }
 
@@ -215,5 +214,78 @@ public enum UtilityCatalog {
         .init(number: 53, device: .magicMouse, category: "Utility", title: "Scrub-Number Unit Converter", description: "Slide thumb up/down to scrub values live in a popover converter."),
         .init(number: 54, device: .magicMouse, category: "Smart", title: "Multi-Touch Secret Pattern", description: "Tap a custom 3-step finger pattern to run your favorite Apple Shortcut."),
         .init(number: 55, device: .magicMouse, category: "Wellness", title: "Zero-Fatigue Feather Touch", description: "Replaces heavy physical clicks with feather-light capacitive taps & inertia.")
+    ]
+
+    // MARK: - 50 Apple Ecosystem & Multi-Device Utilities
+    public static let appleEcosystemIdeas: [UtilityIdea] = [
+        // Seamless & Hybrid Air Cursor
+        .init(number: 1, device: .hybrid, category: "Air Cursor", title: "Seamless Air Cursor + Mouse Coexistence", description: "Glide cursor with AirPods head tracking right alongside your physical mouse and trackpad with zero fighting or mode switching.", liveMode: .seamlessMultiInput),
+        .init(number: 2, device: .hybrid, category: "Air Cursor", title: "Hybrid Air Mouse (AirPods + Magic Mouse)", description: "Aim in 3D space using AirPods 6-DoF IMU while holding Magic Mouse in mid-air for tactile click, drag & thumb scroll.", liveMode: .hybridAirMouse),
+        .init(number: 3, device: .hybrid, category: "Air Cursor", title: "Chin-Dip Hands-Free Window Drag", description: "Dip your chin gently for 0.38s to grab windows, files, or sliders (.leftMouseDragged) and glide them smoothly across displays.", liveMode: .seamlessMultiInput),
+        .init(number: 4, device: .hybrid, category: "Air Cursor", title: "Camera-Powered AirType Studio", description: "Press ⌥T to float a bottom-screen translucent keyboard driven by Mac camera + Apple Vision hand pose + iPhone-style Bayesian key snapping.", liveMode: .seamlessMultiInput),
+        .init(number: 5, device: .hybrid, category: "Air Cursor", title: "Zero-Touch Edge & Ear-Tilt Scroll", description: "Rest cursor in top/bottom 7% screen edge or tilt ±14° toward either ear to butter-scroll code, PDFs, and web pages.", liveMode: .seamlessMultiInput),
+
+        // AirPods 3 / AirPods 4 / Beats Spatial IMU
+        .init(number: 6, device: .hybrid, category: "AirPods 3 & 4", title: "AirPods 3 & 4 Native Head Cursor", description: "Open-ear Spatial Audio AirPods 3 & 4 (ANC) stream full 6-DoF IMU via CMHeadphoneMotionManager for feather-light all-day cursor control.", liveMode: .proHeadCursor),
+        .init(number: 7, device: .hybrid, category: "AirPods 3 & 4", title: "AirPods 4 Hands-Free Notification Triage", description: "Nod to open or reply to incoming macOS banners, shake subtly to dismiss while keeping hands on coffee or instruments.", liveMode: .proNodShakeConfirm),
+        .init(number: 8, device: .hybrid, category: "Beats Spatial", title: "Beats Studio Pro Over-Ear Wheel", description: "Beats Studio Pro exposes Apple CoreMotion 6-DoF IMU — hold it like a lightweight racing wheel or head cursor on macOS!", liveMode: .maxRacingWheel),
+        .init(number: 9, device: .hybrid, category: "Beats Spatial", title: "Beats Fit Pro Gym & Desk Controller", description: "Wingtip-locked Beats Fit Pro earbuds stay rock-solid during brisk snap-flick window swipes and upward Mission Control surges.", liveMode: .proHeadCursor),
+        .init(number: 10, device: .hybrid, category: "Beats Spatial", title: "Powerbeats Pro 2 Ear-Hook Head Mouse", description: "Secure ear-hook IMU tracking ideal for active accessibility setups, standing desks, and walking-pad Mac workstations.", liveMode: .proHeadCursor),
+
+        // iPhone (9-DoF IMU + Magnetometer + LiDAR + Continuity Camera)
+        .init(number: 11, device: .hybrid, category: "iPhone", title: "iPhone 100 Hz 9-DoF Drift-Free Air Cursor", description: "Unlike AirPods (6-DoF), iPhone packs a magnetometer + 100 Hz IMU — stream UDP packets over local Wi-Fi for laser-locked Air Cursor aiming."),
+        .init(number: 12, device: .hybrid, category: "iPhone", title: "iPhone Pocket Formula-1 Steering Wheel", description: "Hold iPhone sideways with both thumbs on throttle/brake zones while streaming 100 Hz roll angle to Mac, Windows, or Linux racing games."),
+        .init(number: 13, device: .hybrid, category: "iPhone", title: "iPhone Continuity Camera + AirType Ultra", description: "Mount iPhone on MagSafe over your MacBook lid via Continuity Camera for 60 FPS wide-angle Desk View AirType hand tracking!"),
+        .init(number: 14, device: .hybrid, category: "iPhone", title: "iPhone Action Button Macro Trigger", description: "Map iPhone Action Button via Shortcuts → local webhook to toggle Steer Pause, Calibrate, or Game Wheel from across the room."),
+        .init(number: 15, device: .hybrid, category: "iPhone", title: "iPhone Haptic Touchpad & Drag Companion", description: "Use iPhone screen as a haptic left/right click + force-drag pad while AirPods Max or Pro handle effortless head aiming."),
+        .init(number: 16, device: .hybrid, category: "iPhone", title: "iPhone MagSafe Desk Rotary Knob", description: "Place iPhone flat on a MagSafe puck and spin it smoothly like a giant weighted Surface Dial for timeline scrubbing or volume."),
+        .init(number: 17, device: .hybrid, category: "iPhone", title: "iPhone LiDAR 3D Air-Distance Zoom", description: "Pro iPhones measure exact hand-to-screen depth via LiDAR to zoom Figma/Blender canvases by moving your palm closer or farther."),
+
+        // iPad & Apple Pencil
+        .init(number: 18, device: .hybrid, category: "iPad & Pencil", title: "iPad Sidecar + AirPods Head Pan Canvas", description: "Draw with Apple Pencil on iPad Sidecar while subtle AirPods head tilts pan, zoom, and rotate your Mac Photoshop/Figma canvas hands-free."),
+        .init(number: 19, device: .hybrid, category: "iPad & Pencil", title: "Apple Pencil Pro Squeeze & Barrel-Roll Deck", description: "Use Apple Pencil Pro squeeze + barrel roll over Sidecar as a tactile brush-size, opacity, and undo dial paired with Steer."),
+        .init(number: 20, device: .hybrid, category: "iPad & Pencil", title: "iPad Giant Flight Yoke & Telemetry Dashboard", description: "Hold iPad in landscape as a wide-grip flight yoke streaming pitch/roll while displaying live live telemetry gauges on screen."),
+        .init(number: 21, device: .hybrid, category: "iPad & Pencil", title: "iPad Universal Control Multi-Screen Gaze Warp", description: "Turn your head toward your iPad beside your MacBook — AirPods yaw warps cursor straight across Universal Control borders!"),
+        .init(number: 22, device: .hybrid, category: "iPad & Pencil", title: "iPad 24-Button Touch Stream Deck", description: "Dedicated iPad grid triggers Steer modes (Seamless, Racing Wheel, AirType, Scroll, Calibrate) over local Wi-Fi with one tap."),
+
+        // Apple Watch
+        .init(number: 23, device: .hybrid, category: "Apple Watch", title: "Apple Watch Double-Tap Air Clicker", description: "Use Apple Watch Series 9/10/Ultra pinch Double-Tap via companion bridge to fire left-clicks while your head aims the Mac cursor!"),
+        .init(number: 24, device: .hybrid, category: "Apple Watch", title: "Apple Watch Digital Crown Micro-Scroller", description: "Spin your wrist Digital Crown for click-detent line-by-line code scrolling and precise video frame stepping."),
+        .init(number: 25, device: .hybrid, category: "Apple Watch", title: "Apple Watch Wrist-Flick Slide Presenter", description: "Walk the stage hands-free: flick wrist right for Next Slide, flick left for Previous Slide, tap screen for laser pointer."),
+        .init(number: 26, device: .hybrid, category: "Apple Watch", title: "Apple Watch Wrist-Twist Volume & Scrub", description: "Rotate forearm like turning a doorknob to smoothly dial Mac audio volume or scrub music timelines."),
+        .init(number: 27, device: .hybrid, category: "Apple Watch", title: "Apple Watch Stand-Up & Walk-Away Guard", description: "Combine Watch unlock proximity with AirPods IMU stillness to pause media and lock your Mac the moment you leave your desk."),
+        .init(number: 28, device: .hybrid, category: "Apple Watch", title: "Apple Watch Heart-Rate Focus Pacer", description: "Pairs elevated heart-rate spikes during intense debugging with subtle Steer break nudges and breathing rings."),
+
+        // Magic Trackpad
+        .init(number: 29, device: .hybrid, category: "Magic Trackpad", title: "Magic Trackpad Force-Click Precision Drag", description: "Keep Magic Trackpad beside your keyboard for tactile Force-Touch drag locking while AirPods sweep effortlessly across ultrawide monitors."),
+        .init(number: 30, device: .hybrid, category: "Magic Trackpad", title: "Magic Trackpad 5-Finger Macro & Steer Switcher", description: "5-finger pinch toggles AirType; 4-finger tap calibrates Steer neutral pose instantly via MultitouchSupport."),
+        .init(number: 31, device: .hybrid, category: "Magic Trackpad", title: "Magic Trackpad Mid-Air Couch Slate", description: "Hold standalone Bluetooth Magic Trackpad on your lap with Steer's edge-volume and 3-finger Space-snap strips enabled."),
+        .init(number: 32, device: .hybrid, category: "Magic Trackpad", title: "Magic Trackpad Dual-Hand MIDI XY Surface", description: "Full 10-finger capacitive surface mapped to polyphonic synth XY pads and studio faders."),
+
+        // Magic Keyboard (w/ Touch ID)
+        .init(number: 33, device: .hybrid, category: "Magic Keyboard", title: "Magic Keyboard Global Hotkey Command Hub", description: "Instant zero-latency Carbon hotkeys (⌥Space Pause, ⌥Z Calibrate, ⌥D Drag, ⌥T AirType, ⌥G Game Wheel, ⌥M Cycle) from any app.", liveMode: .seamlessMultiInput),
+        .init(number: 34, device: .hybrid, category: "Magic Keyboard", title: "Touch ID Biometric Permission & Profile Lock", description: "Use Magic Keyboard Touch ID for instant Accessibility trust approval and switching between Work & Gaming profiles."),
+        .init(number: 35, device: .hybrid, category: "Magic Keyboard", title: "Zero-Reach Modifier + Head Cursor Combos", description: "Hold ⌘, ⇧, or ⌥ with one resting finger while gliding and clicking via AirPods head tracking for effortless multi-select & drag-copy."),
+
+        // Apple TV Siri Remote (Bluetooth HID)
+        .init(number: 36, device: .hybrid, category: "Siri Remote", title: "Siri Remote Bluetooth Couch Clickpad", description: "Pair Apple TV Siri Remote (2nd/3rd gen USB-C) directly to macOS over Bluetooth as a sleek aluminum clickwheel media & browser remote!"),
+        .init(number: 37, device: .hybrid, category: "Siri Remote", title: "Siri Remote Keynote Presenter Wand", description: "Pocket-sized anodized aluminum presenter: outer ring = Next/Prev slide, center click = Play video, Back button = Blackout screen."),
+        .init(number: 38, device: .hybrid, category: "Siri Remote", title: "Siri Remote + AirPods Sofa Browser Combo", description: "Aim cursor across a TV-connected Mac mini with AirPods while clicking, scrolling, and adjusting volume with the Siri Remote clickring."),
+        .init(number: 39, device: .hybrid, category: "Siri Remote", title: "Siri Remote Rotary Jog Shuttle", description: "Trace the circular capacitive touch outer ring of the Siri Remote like a classic iPod wheel to scrub Final Cut / YouTube timelines."),
+
+        // Mac Camera & Neural Engine (No Wearables Needed!)
+        .init(number: 40, device: .hybrid, category: "Mac Camera", title: "Zero-Wearable Optical Face Air Cursor", description: "Forgot your AirPods? Track nose-tip and head yaw directly via Mac FaceTime HD camera + Apple Vision for backup hands-free aiming."),
+        .init(number: 41, device: .hybrid, category: "Mac Camera", title: "Two-Hand Mid-Air Predictive AirType", description: "Type anywhere in mid-air with Vision hand-pose fingertip tracking and Apple NSSpellChecker Bayesian letter magnets.", liveMode: .seamlessMultiInput),
+        .init(number: 42, device: .hybrid, category: "Mac Camera", title: "Pinch-in-Air Window Drag & Zoom", description: "Pinch thumb + index finger in front of your Mac camera to grab and move windows or pinch-zoom images like spatial computing."),
+        .init(number: 43, device: .hybrid, category: "Mac Camera", title: "Open-Palm Instant Emergency Pause", description: "Raise an open palm toward your Mac camera to freeze Steer cursor output immediately (like a physical stop sign)."),
+
+        // HomePod, Vision & Multi-Mac Continuity
+        .init(number: 44, device: .hybrid, category: "HomePod", title: "HomePod Audio Route Awareness Guard", description: "Steer monitors CoreAudio output shifts — if audio jumps to HomePod, Steer warns clearly that macOS pauses AirPods CoreMotion until routed back."),
+        .init(number: 45, device: .hybrid, category: "HomePod", title: "HomePod Siri Scene + Mac Workspace Trigger", description: "Say 'Hey Siri, Racing Mode' on HomePod → triggers Shortcut that launches your game and switches Steer to Game Steering Wheel."),
+        .init(number: 46, device: .hybrid, category: "Multi-Mac", title: "Mac-to-PC Cross-Platform AirPods UDP Bridge", description: "Use your Mac as a local Wi-Fi IMU gateway to stream AirPods Max 6-DoF telemetry to Steer Companion on Windows or Linux gaming rigs!"),
+        .init(number: 47, device: .hybrid, category: "Multi-Mac", title: "Dual-Mac Ultrawide Head-Warp", description: "Pair Universal Control across two Macs with Steer Seamless Multi-Input so glancing left/right glides smoothly between both machines."),
+        .init(number: 48, device: .hybrid, category: "Vision / Spatial", title: "Mac Virtual Display Spatial Head-Wheel", description: "When using Mac Virtual Display or external AR glasses, use AirPods Max handheld as a tactile steering wheel or physical scroll dial."),
+        .init(number: 49, device: .hybrid, category: "Accessibility", title: "Zero-Fatigue Multi-Modal Ergonomic Desk", description: "Rotate seamlessly between AirPods cursor, Magic Mouse mid-air pad, and Camera AirType to eliminate repetitive wrist strain."),
+        .init(number: 50, device: .hybrid, category: "Hardware Honesty", title: "AirTag Hardware Limit Note (No IMU!)", description: "Honest engineering note: AirTag contains a U1 UWB chip + tiny movement chime accelerometer locked inside Find My firmware — it cannot stream IMU or cursor data over Bluetooth.")
     ]
 }

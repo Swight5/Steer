@@ -18,7 +18,7 @@ public final class BluetoothScanner: @unchecked Sendable {
             let hint: String
             switch kind {
             case .airPodsMax: hint = "6-DoF Headphone IMU"
-            case .airPodsPro: hint = "6-DoF Earbud IMU"
+            case .airPodsPro: hint = "6-DoF Earbud / Beats Spatial IMU"
             case .magicMouse: hint = "Capacitive Multi-Touch Surface"
             case .hybrid, .none: hint = "Bluetooth Peripheral"
             }
@@ -94,10 +94,11 @@ public final class BluetoothScanner: @unchecked Sendable {
 
     private func classifyDevice(name: String) -> SteerDeviceKind? {
         let lower = name.lowercased()
-        if lower.contains("airpods max") {
+        if lower.contains("airpods max") || lower.contains("beats studio pro") {
             return .airPodsMax
         }
-        if lower.contains("airpods pro") || lower.contains("airpods") {
+        if lower.contains("airpods pro") || lower.contains("airpods")
+            || lower.contains("beats fit pro") || lower.contains("powerbeats pro 2") {
             return .airPodsPro
         }
         if lower.contains("magic mouse") {

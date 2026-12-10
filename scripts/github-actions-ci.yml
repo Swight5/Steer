@@ -1,0 +1,33 @@
+name: Steer CI & Cross-Platform Tests
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  macos-tests:
+    name: macOS Swift Core & Self-Tests
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run SteerSelfTest (37 tests)
+        run: swift run SteerSelfTest
+      - name: Build macOS Release Binary
+        run: swift build -c release
+
+  companion-tests:
+    name: Cross-Platform Companion Tests (${{ matrix.os }})
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-15]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run Companion DSP & Gesture Self-Tests (13 tests)
+        run: python platforms/cross-platform/steer_companion.py --self-test

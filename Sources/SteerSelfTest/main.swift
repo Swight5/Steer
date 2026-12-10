@@ -350,6 +350,8 @@ do {
     expect(UtilityCatalog.airPodsMaxIdeas.count >= 50, "AirPods Max catalog has 50+ utilities (\(UtilityCatalog.airPodsMaxIdeas.count))")
     expect(UtilityCatalog.airPodsProIdeas.count >= 50, "AirPods Pro catalog has 50+ utilities (\(UtilityCatalog.airPodsProIdeas.count))")
     expect(UtilityCatalog.magicMouseIdeas.count >= 50, "Magic Mouse catalog has 50+ utilities (\(UtilityCatalog.magicMouseIdeas.count))")
+    expect(UtilityCatalog.appleEcosystemIdeas.count >= 50, "Apple Ecosystem catalog has 50+ utilities (\(UtilityCatalog.appleEcosystemIdeas.count))")
+    expect(UtilityCatalog.allIdeas.count >= 215, "Total catalog has 215+ utilities (\(UtilityCatalog.allIdeas.count))")
     let mt = MagicMouseTouchSource()
     expect(mt.isFrameworkLoaded, "MultitouchSupport.framework dynamically loaded")
 }

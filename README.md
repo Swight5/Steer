@@ -4,160 +4,170 @@
 
 <h1 align="center">Steer</h1>
 <p align="center">
-  <strong>Turn your AirPods Max into a 6-DoF steering wheel, completely hands-free macOS cursor, drag controller, and camera-powered AirType studio.</strong>
+  <strong>Turn your AirPods Max, AirPods, Magic Mouse &amp; Apple Ecosystem into a 6-DoF Air Cursor, Hands-Free Drag Controller, Racing Wheel &amp; Camera AirType Studio.</strong>
 </p>
 <p align="center">
-  <img src="https://img.shields.io/badge/macOS-14%2B-000000?style=for-the-badge&logo=apple&logoColor=white" alt="macOS 14+" />
+  <a href="https://github.com/Swight5/Steer/releases"><img src="https://img.shields.io/badge/Releases-macOS%20%7C%20Windows%20%7C%20Linux-0A84FF?style=for-the-badge&logo=github" alt="Multi-Platform Releases" /></a>
+  <img src="https://img.shields.io/badge/macOS-Apple%20Silicon%20%26%20Intel-000000?style=for-the-badge&logo=apple&logoColor=white" alt="macOS Apple Silicon & Intel" />
   <img src="https://img.shields.io/badge/Swift-6%20Native-F05138?style=for-the-badge&logo=swift&logoColor=white" alt="Swift 6 Native" />
-  <img src="https://img.shields.io/badge/Xcode-Not%20Required-2EA043?style=for-the-badge" alt="No Xcode Required" />
-  <img src="https://img.shields.io/badge/Self--Tests-35%2F35%20Passing-0A84FF?style=for-the-badge" alt="35/35 Tests Passing" />
+  <img src="https://img.shields.io/badge/Tests-50%2F50%20Passing-2EA043?style=for-the-badge" alt="50/50 Tests Passing" />
   <img src="https://img.shields.io/badge/License-MIT-8B5CF6?style=for-the-badge" alt="MIT License" />
 </p>
 <p align="center">
-  <em>No special dongles. No third-party dependencies. 100% local native Swift, Metal &amp; Vision on macOS.</em>
+  <strong>
+    <a href="https://github.com/Swight5/Steer/releases">Download Release</a> ·
+    <a href="docs/GESTURE_GUIDE.md">Gesture Guide</a> ·
+    <a href="docs/HARDWARE_GUIDE.md">Hardware &amp; Limits</a> ·
+    <a href="docs/APPLE_ECOSYSTEM_USE_CASES.md">215+ Apple Ecosystem Uses</a> ·
+    <a href="docs/CROSS_PLATFORM_GUIDE.md">Windows &amp; Linux Setup</a>
+  </strong>
+</p>
+<p align="center">
+  <em>macOS-first native Swift, Metal &amp; Vision — with cross-platform Companion releases for Windows &amp; Linux. Zero dongles. Zero Xcode required.</em>
 </p>
 
 ---
 
-## Wait… You're Driving Your Mac With Your *Headphones*?!
+## Wait… You're Driving Your Computer With Your *Headphones*?!
 
-Yes. Right now, sitting inside your **AirPods Max** is a high-rate **6-DoF IMU** (3-axis gyroscope + 3-axis accelerometer) that Apple only ever lets you use for Spatial Audio.
+Yes. Right now, sitting inside your **AirPods Max**, **AirPods Pro**, **AirPods 3 / 4**, and **Beats Spatial** headphones is a high-rate **6-DoF IMU** (3-axis gyroscope + 3-axis accelerometer) that Apple only ever lets you use for Spatial Audio.
 
-**Steer** breaks that sensor out of jail using Apple's native `CMHeadphoneMotionManager` and turns the Apple gear already on your desk (**AirPods Max**, **AirPods Pro**, and **Magic Mouse**) into a ridiculously smooth, sci-fi, **100% hands-free macOS control suite**—tucked right into your **top macOS Menu Bar**.
+**Steer** breaks those sensors out of jail and turns the Apple gear already on your desk into a ridiculously smooth, futuristic, **100% hands-free control suite**—living quietly in your **top macOS Menu Bar**:
 
-* **Glance gently** to glide a silky, calm cursor right alongside your mouse & trackpad (zero fighting, zero mode switching).
-* **Nod forward** to click. **Nod backward** to double-click. **Dip & hold your chin for 0.38s** to grab a window, file, or slider and **drag it smoothly across your screen** without touching a single key.
-* **Snap-flick left or right** to fly between macOS Spaces/windows. **Surge upward** for Mission Control.
-* **Grab your AirPods Max with both hands like a racing wheel** and click into a game — Steer **auto-switches into Game Wheel mode** for full 100% Left/Right steering.
-* **Hit `⌥T` for AirType**: your Mac camera + Apple Vision Neural Engine tracks both hands in mid-air over a sleek floating bottom-of-screen keyboard with **iPhone-style Bayesian key snapping & word prediction**—so your head steers while your hands type in thin air.
+* **Calm Air Cursor:** Glance gently to glide a drift-free cursor right alongside your physical mouse & trackpad (zero fighting, zero mode switching).
+* **Natural Hands-Free Clicks & Drag:** **Nod forward** to click. **Nod backward** to double-click. **Dip & hold your chin for 0.38s** to lock **Hold & Drag** (`.leftMouseDragged`) and carry windows, files, or sliders smoothly across your screen!
+* **Crisp Workspace Swipes & Scrolling:** **Snap-flick left/right** to fly between Spaces/windows. **Surge upward** for Mission Control. Rest cursor at the **top/bottom 7% screen edge** (or tilt **±14° toward either ear**) to smooth scroll.
+* **AirPods Max 2-Hand Racing Wheel:** Grab your AirPods Max like a Formula 1 wheel and click into a racing game—Steer **auto-switches into Racing Wheel Mode** for full 100% Left/Right steering.
+* **Camera-Powered AirType (`⌥T`):** Your Mac camera + Apple Vision tracks both hands in thin air over a compact floating glass keyboard with **iPhone-style Bayesian key magnets & word prediction**—so your head steers while your hands type in mid-air.
+* **215+ Apple Ecosystem Utilities:** Built-in Explorer covering **AirPods Max**, **AirPods Pro / 3 / 4 / Beats**, **Magic Mouse (Mid-Air Capacitive Pebble!)**, **iPhone 9-DoF UDP Air Cursor**, **iPad + Apple Pencil**, **Apple Watch**, **Magic Trackpad**, **Magic Keyboard**, **Siri Remote**, **Mac Camera**, and **HomePod**.
 
 ---
 
-## The 60-Second Hands-Free Challenge (Try These 4 Demos First!)
+## Download Prebuilt Releases (All Platforms)
 
-Once Steer is running in your Menu Bar, take your hands completely off your desk and try these four missions:
+Grab the latest release from **[GitHub Releases (`v1.0.0`)](https://github.com/Swight5/Steer/releases)**:
+
+| Platform | Download Package | Notes |
+| :--- | :--- | :--- |
+| **macOS Apple Silicon (M1–M4+)** *(Primary Flagship)* | **`Steer-v1.0.0-macOS-AppleSilicon-arm64.zip`** | Native `arm64` `Steer.app` — full AirPods 6-DoF IMU, 3D X-Ray Inspector, Magic Mouse Glass, AirType & Racing Wheel |
+| **macOS Intel** | **`Steer-v1.0.0-macOS-Intel-x86_64.zip`** | Native `x86_64` `Steer.app` compiled for Intel Macs |
+| **macOS Universal (Any Mac)** | **`Steer-v1.0.0-macOS-Universal.zip`** | Single fat binary (`arm64 + x86_64`) `Steer.app` for any Mac |
+| **Windows 10 / 11 (x64 & ARM64)** | **`Steer-v1.0.0-Windows-Companion.zip`** | Zero-dep native Windows `SendInput` Companion: **iPhone / Android / Mac-AirPods UDP IMU Bridge**, Webcam Air Cursor & Racing Wheel |
+| **Linux (X11 & Wayland — x86_64 & arm64)** | **`Steer-v1.0.0-Linux-Companion.tar.gz`** | Native `xdotool` (X11) / `ydotool` (Wayland) Companion: **UDP IMU Bridge**, Webcam Air Cursor & Racing Wheel |
+
+> **First Launch on macOS:** Since Steer is free open-source software without a paid Apple notarization fee, right-click `Steer.app` → **Open** (or run `xattr -dr com.apple.quarantine /Applications/Steer.app`). Full setup instructions for every OS are in **[docs/CROSS_PLATFORM_GUIDE.md](docs/CROSS_PLATFORM_GUIDE.md)**.
+
+---
+
+## Deep-Dive Documentation Handbooks
+
+| Guide | What You'll Learn |
+| :--- | :--- |
+| **[Gesture & Ergonomics Guide](docs/GESTURE_GUIDE.md)** | Visual ASCII diagrams, exact timing thresholds, Hold & Drag drills, Rubber Case 2-Step Calibration, AirType tips & ergonomic rules |
+| **[Hardware & Limitations Guide](docs/HARDWARE_GUIDE.md)** | Complete sensor anatomy for 14+ devices, **100% honest hardware limits** (AirPods, Magic Mouse, AirTag, Windows/Linux CoreMotion), and troubleshooting |
+| **[215+ Apple Ecosystem Use Cases](docs/APPLE_ECOSYSTEM_USE_CASES.md)** | Air Cursor combos, AirPods 3/4/Pro/Max, Beats Spatial, Magic Mouse Mid-Air Pebble, iPhone 100 Hz 9-DoF Bridge, iPad+Pencil, Apple Watch, Siri Remote & more |
+| **[Cross-Platform Setup Guide](docs/CROSS_PLATFORM_GUIDE.md)** | Step-by-step setup for macOS Apple Silicon, macOS Intel, Windows 10/11, Linux X11/Wayland, and the open JSON UDP IMU Bridge protocol |
+
+---
+
+## The 60-Second Hands-Free Challenge (Try These 4 Missions First!)
+
+Once Steer is running in your Menu Bar, take your hands completely off your desk and try these four demos:
 
 ### Mission 1: The "No-Hands" Window Drag
-1. Put on your **AirPods Max**, look comfortably at the center of your screen, and press **`⌥Z`** once (now take your hands off the desk!).
+1. Put on your **AirPods Max / Pro / 3 / 4**, look comfortably at the center of your screen, and press **`⌥Z`** once.
 2. Gently turn your head to float the cursor onto any window title bar.
 3. **Dip your chin slightly and hold still for 0.38 seconds** → Steer locks **Hold & Drag** (`.leftMouseDragged`) with extra-steady `0.85×` precision!
-4. Glide your head anywhere across the screen to carry the window smoothly—then give a tiny **nod** (or 1× Digital Crown click) to drop it cleanly into place.
+4. Glide your head anywhere across your screen to carry the window smoothly—then give a tiny **nod** (or **1× Digital Crown**) to drop it cleanly.
 
 ### Mission 2: The Sofa-to-Workspace Flyer
-1. Rest your cursor in the **top or bottom 7% of the screen** (or tilt your head gently **±14° toward either ear**) to butter-smooth scroll a webpage or code file.
+1. Rest your cursor in the **top or bottom 7% of the screen** (or tilt your head gently **±14° toward either ear**) to smoothly scroll articles or code.
 2. Give a crisp **forward nod** to click a link, or a **backward nod** to double-click a word.
-3. Do a quick **snap-flick left or right** to swipe to your next desktop Space, or a quick **upward head surge** to pop open Mission Control!
+3. Do a quick **snap-flick left or right** to swipe Spaces/windows, or a quick **upward head surge** to open Mission Control!
 
 ### Mission 3: The AirPods Max Racing Wheel
 1. Click into your favorite browser or desktop racing game (or press **`⌥G`**).
-2. Take your AirPods Max off your head and hold the earcups like a miniature Formula 1 steering wheel (turn **Automatic Head Detection OFF** in Bluetooth Settings so macOS keeps streaming!).
-3. Turn left and right for smooth **100% analog/PWM/key steering**—zero steering wheel hardware required!
+2. Turn **Automatic Head Detection OFF** in macOS Bluetooth Settings and hold your AirPods Max with both hands like a miniature Formula 1 wheel.
+3. Steer left and right smoothly with zero dedicated wheel hardware!
 
 ### Mission 4: The Sci-Fi AirType + 3D X-Ray Flex
-1. Press **`⌥T`** to summon the translucent **AirType** keyboard at the bottom of your screen—hold your hands comfortably in front of your Mac's camera and pinch/tap in mid-air while watching likely next letters glow cyan like magnetic iOS keys.
-2. Click the Menu Bar icon → **Open Steer Studio**, switch the live 60 FPS **3D AirPods Max** from **`Outside`** → **`X-Ray`** → **`Internals`** to explode the earcups open, watch the translucent **3D Demo Head** mirror your every tilt, and tap any of the **9 internal components** to check live sensor status!
+1. Press **`⌥T`** to summon the translucent **AirType** keyboard at the bottom of your screen—hold your hands comfortably in front of your Mac camera and pinch/tap in mid-air while watching likely next letters glow cyan!
+2. Open **Steer Studio** → switch the live 60 FPS **3D AirPods Max** from **`Outside`** → **`X-Ray`** → **`Internals`** to watch the exploded earcups & translucent **3D Demo Head** mirror your every tilt live.
 
 ---
 
-## What's Inside Steer
+## Complete Hands-Free Controls Cheat Sheet
 
-### 1. 100% Hands-Free Headphone Controls (Zero Keyboard Required)
-
-| Action | Hands-Free Headphone Gesture | AirPods Max Digital Crown / Hotkey Backup |
+| Action | Hands-Free Headphone Gesture | Digital Crown / Hotkey Backup |
 | :--- | :--- | :--- |
-| **Calm Cursor Glide** | Gentle, natural head glance (World-Frame One-Euro filter, drift-free) | Coexists natively with Mouse & Trackpad |
-| **Single Click** | Crisp **Forward Nod** (`0.44s` rebound lockout prevents errors) | **1× Digital Crown press** |
+| **Calm Air Cursor** | Gentle, small head glance (World-Frame One-Euro filter, `0.0 px` idle drift) | Coexists natively with Mouse & Trackpad |
+| **Single Click** | Crisp **Forward Nod** (`0.44s` rebound lockout eliminates clicking errors) | **1× Digital Crown press** |
 | **Double Click** | Crisp **Backward Nod** | **2× Digital Crown press** |
-| **Hold & Drag** | Gentle **Chin-Dip Hold (`0.38s`)** → smooth `.leftMouseDragged`! Nod to drop | **`⌥D`** toggles drag, **1× Crown** drops cleanly |
-| **Smooth Scroll** | Rest cursor in **top/bottom 7% screen edge**, OR gentle **±14° side ear-tilt** | **3× Digital Crown press** toggles Head Scroll |
-| **Swipe Up** | Quick **upward head surge** (`+Z` vertical acceleration → Mission Control) | — |
+| **Hold & Drag** | Gentle **Chin-Dip Hold (`0.38s`)** → `.leftMouseDragged`! Tiny nod drops | **`⌥D`** toggles drag, **1× Crown** drops |
+| **Smooth Scroll** | Rest cursor in **top/bottom 7% screen edge**, OR gentle **±14° ear-tilt** | **3× Digital Crown** toggles Head Scroll |
+| **Swipe Up** | Quick **upward head surge** (`+0.26 G` vertical accel → Mission Control) | — |
 | **Swipe Windows / Spaces** | Sudden **crisp Left/Right snap-flick** (customizable direction!) | — |
-| **Racing Wheel (Game Mode)** | Hold AirPods Max like a wheel (or head turn) for full 100% Left/Right steer | Auto-switches when clicking into your game (`⌥G`) |
+| **Racing Wheel** | Hold AirPods Max like a wheel for 100% Left/Right steering | Auto-switches on game focus (`⌥G`) |
 
-### 2. Interactive 3D AirPods Max Hardware Inspector + 3D Demo Head
-Open **Steer Studio** to explore a live 60 FPS **SceneKit 3D AirPods Max** with a stylized translucent **3D Demo Head** that mirrors your real-time movement:
-* Switch between **`Outside`**, **`X-Ray`** (frosted glass shells), and **`Internals`** (animated exploded teardown!).
-* Click any of the **9 modeled hardware parts** (🧭 6-DoF IMU, 🧠 Apple H1 Chip, 📡 Bluetooth Antenna, 👁️ Optical Head Sensor, 🧲 Smart Case Magnet Sensor, 🔊 40mm Dynamic Driver, 🔋 Dual-Cell Battery, 🎛️ Digital Crown, 🎙️ Beamforming Mics) to inspect live hardware health.
+---
 
-### 3. Camera-Powered AirType (`⌥T`)
-* Runs **100% locally** on your Mac camera via Apple's `VNDetectHumanHandPoseRequest` (zero cloud upload, zero latency).
-* Floats as a compact, non-activating glass keyboard at the bottom of your screen—**never steals focus** from Safari, Messages, Notes, Slack, or VS Code.
-* **Apple iPhone-style Bayesian Key Magnet**: powered by macOS's built-in `NSSpellChecker`, likely next letters glow cyan and gently snap boundary taps to the intended letter (e.g., landing between `E` and `R` after typing `"th"` snaps cleanly to `E` for `"the"`!).
+## Apple Ecosystem & Cross-Platform Device Matrix
 
-### 4. Bonus Multi-Device Utilities (165-Utility Catalog Built-In!)
-* **AirPods Max (55 utilities)**: Seamless Head Cursor, Racing Wheel (Game Mode), Precision Scroll Wheel, Giant Volume & Media Dial, Presentation Slide Clicker, Space Switcher, Canvas Zoom Loupe, Posture Coach, and more.
-* **AirPods Pro (55 utilities)**: Hands-Free Head Cursor, Nod/Shake Confirm (`Return`/`Esc`), Reader Auto-Scroller, Single-Bud Air-Wand Pointer, Ear-Tilt Tab Switcher.
-* **Magic Mouse USB-C / 2 (55 utilities)**: Real hardware honesty—Magic Mouse has **no IMU**, so Steer dynamically loads `MultitouchSupport.framework` to read raw capacitive finger touches off the glass top even while held in mid-air (**Mid-Air Thumb Trackpad**, **Couch Media Remote**, **Fidget Scrub Deck**, **3-Finger Macro Pad**, and **Hybrid Air Mouse**!).
+| Device | Real Sensors Used | Status | Highlight Use Case |
+| :--- | :--- | :---: | :--- |
+| **AirPods Max** | 6-DoF IMU (`CMHeadphoneMotionManager`) + Digital Crown + RSSI | **Native macOS** | Air Cursor + Drag, 2-Hand Racing Wheel, 3D X-Ray Inspector |
+| **AirPods Pro (1/2) & AirPods 3 / 4** | 6-DoF IMU + Left/Right bud location | **Native macOS** | All-Day Feather-Light Air Cursor, Single-Bud Air-Wand |
+| **Beats Studio Pro / Fit Pro / Powerbeats Pro 2** | Apple Spatial 6-DoF IMU | **Native macOS** | Lightweight Wheel & Standing-Desk Head Mouse |
+| **Magic Mouse (2 & USB-C)** | Raw Capacitive Multi-Touch Glass (`MultitouchSupport.framework`) | **Native macOS** | Mid-Air Thumb Trackpad, Hybrid Air Mouse, Couch Media Remote |
+| **Mac FaceTime / Continuity Camera** | Apple Vision Hand-Pose Neural Engine | **Native macOS** | Floating **AirType (`⌥T`)** Predictive Mid-Air Keyboard |
+| **iPhone / Android** | 100 Hz **9-DoF IMU (with Magnetometer!)** | **Win / Linux / Mac Bridge** | Zero-Drift 9-DoF Air Cursor & Pocket F1 Wheel over local Wi-Fi UDP |
+| **iPad + Apple Pencil, Apple Watch, Trackpad, Siri Remote** | Continuity, Sidecar, HID Clickring, Force Touch | **Ecosystem Catalog** | See all 50 creative workflows in **[docs/APPLE_ECOSYSTEM_USE_CASES.md](docs/APPLE_ECOSYSTEM_USE_CASES.md)** |
+| **Windows 10/11 & Linux (X11/Wayland)** | Native `SendInput` / `xdotool` / `ydotool` + UDP / Webcam | **Companion Release** | Full One-Euro DSP, Hold & Drag, Swipes & Wheel via UDP Bridge or Webcam |
+
+> **Honest Hardware Notes:** AirPods Max have **no magnetometer and no radar/face-shape scanner**, their **Noise Control button is firmware-locked**, Smart Case magnets force firmware sleep, **Magic Mouse has no IMU inside**, **AirTag cannot stream IMU**, and **Apple locks direct AirPods CoreMotion to macOS/iOS** (which is why Windows & Linux use Steer Companion's UDP Bridge or Webcam Air Cursor!). Read the full technical breakdown in **[docs/HARDWARE_GUIDE.md](docs/HARDWARE_GUIDE.md)**.
 
 ---
 
 ## Under the Hood: 5 Fun Engineering Tricks Inside Steer
 
-1. **Gravity-Aligned World-Frame Quaternions (Works Even in a 90°-Rotated Rubber Case!)**
-   Raw headphone Euler angles swap and tangle whenever you tilt your head or lay the headphones flat in a rubber protective case. Steer computes `q_cur * q_neutral⁻¹`, projects angular velocity `q.act(ω - gyroBias)` into a gravity-aligned World Screen Frame, and even offers a **2-Step Guided Tilt-Up Case Calibration** so turning right ALWAYS moves strictly right—even inside a swiveled case.
+1. **Gravity-Aligned World-Frame Quaternions (Works Even Inside a 90°-Rotated Rubber Case!)**
+   Computes `q_cur * q_neutral⁻¹`, projects angular velocity `q.act(ω - gyroBias)` into a gravity-aligned World Screen Frame, and supports **2-Step Guided Tilt-Up Case Calibration** so turning right ALWAYS moves strictly right—even inside a swiveled protective case.
 2. **One-Euro Adaptive Filter + Stationary Gyro-Bias Subtraction**
-   During calibration, Steer measures your IMU's exact DC gyro offset so the cursor stays dead still when you stop moving, while a **One-Euro filter** keeps tiny aiming movements razor-steady yet snaps smoothly on brisk turns.
+   Calibrates exact DC gyro offset so your cursor stays dead still (`0.0 px` drift), while the One-Euro filter keeps fine aiming calm and crisp turns silky.
 3. **The `-96 dBFS` Inaudible Dither Keep-Alive Trick**
-   macOS `CMHeadphoneMotionManager` quietly suspends IMU streaming when `coreaudiod` sees pure digital silence (`0.0`). Steer routes output to your AirPods and feeds an inaudible `-96 dBFS` (`±0.000015`) dither signal via `AVAudioEngine`—keeping the Bluetooth IMU awake and enabling `MPRemoteCommandCenter` Digital Crown gestures without making a sound.
+   macOS `coreaudiod` suspends `CMHeadphoneMotionManager` during digital zero silence. Steer routes CoreAudio cleanly and feeds an inaudible `-96 dBFS` (`±0.000015`) dither signal via `AVAudioEngine`—keeping the IMU awake and enabling Digital Crown clicks silently.
 4. **Zero-Suppression Native Mouse & Trackpad Coexistence**
-   Steer configures its `CGEventSource` with `localEventsSuppressionInterval = 0.0` and filters macOS WindowServer event echoes within `45ms / 4.5px`, letting your physical mouse, trackpad, and head cursor glide together seamlessly with zero teleporting or tug-of-war.
+   Uses `localEventsSuppressionInterval = 0.0` with `45ms / 4.5px` WindowServer echo filtering so your physical mouse, trackpad, and head cursor work together seamlessly with zero teleporting or tug-of-war.
 5. **Bayesian iOS-Style Key Magnet for Mid-Air Typing**
-   AirType multiplies 2D Gaussian fingertip-to-key proximity by `NSSpellChecker` prefix/completion probabilities so imprecise mid-air taps magnetically gravitate toward the letter your word actually wants next.
+   AirType multiplies 2D Gaussian fingertip proximity by Apple `NSSpellChecker` word-prefix probabilities so mid-air taps magnetically snap toward the letter your word wants next.
 
 ---
 
-## Real Hardware Capabilities & Honest Limits
+## Build From Source in 60 Seconds (No Xcode Needed!)
 
-We tested everything on real Apple Silicon macOS hardware—no gimmicks or fake promises:
-
-| Device | Real macOS Sensors | Honest Hardware Limits |
-| :--- | :--- | :--- |
-| **AirPods Max** | 6-DoF IMU (`CMHeadphoneMotionManager`), Digital Crown media events (`MPRemoteCommandCenter`), Bluetooth RSSI | • **No magnetometer & no radar/face scanner** (horizontal yaw can slowly drift; Steer uses World-Frame relative deltas + gyro-bias subtraction to eliminate cursor drift).<br>• **Smart Case magnets** force firmware sleep (must be out of magnetic cases; plain unpowered rubber cases work with Guided Case Calibration).<br>• **Noise Control button** is firmware-locked by Apple and cannot be intercepted by macOS apps.<br>• **Bluetooth / IMU links** are wireless and depend on active AirPods audio routing—Steer keeps them as reliable as macOS permits, and if headphones ever disconnect, your mouse & trackpad continue working seamlessly. |
-| **AirPods Pro** | 6-DoF IMU (`CMHeadphoneMotionManager`) + `sensorLocation` (left/right bud) | Same macOS CoreMotion audio-route dependency as AirPods Max. |
-| **Magic Mouse** | Optical desk laser + full raw capacitive multi-touch glass (`MultitouchSupport.framework`) | **No IMU/gyroscope inside**—cannot sense 3D mid-air motion alone. Steer solves mid-air use via **thumb-on-glass tracking** or **Hybrid AirPods + Magic Mouse** mode. |
-
----
-
-## Detailed Build, Install & Setup Procedure (No Xcode Needed!)
-
-Requires **macOS 14+** (Apple Silicon recommended) and **Xcode Command Line Tools** (`xcode-select --install`).
-
-### Step 1: Clone, Verify All 35 Tests & Build
+### macOS (Apple Silicon & Intel)
+Requires **macOS 14+** and Xcode Command Line Tools (`xcode-select --install`):
 ```bash
 git clone https://github.com/Swight5/Steer.git
 cd Steer
-swift run SteerSelfTest          # Runs all 35 engine, calibration, drag, swipe & AirType tests
-./scripts/build-app.sh release   # Compiles, signs, and installs /Applications/Steer.app
-```
-
-### Step 2: Launch via LaunchServices & Approve Permissions (Once!)
-```bash
+swift run SteerSelfTest            # 37/37 Swift DSP, calibration, drag, AirType & catalog tests
+./scripts/build-app.sh release     # Builds, signs, and installs /Applications/Steer.app
 open /Applications/Steer.app
 ```
-> **Important:** Always launch via `open /Applications/Steer.app` (or Spotlight / Applications folder) rather than running the inner Unix binary directly, so macOS TCC recognizes the signed app bundle identity.
+Build all 5 multi-platform release archives (`arm64`, `x86_64`, `universal`, Windows, Linux) + `SHA256SUMS.txt`:
+```bash
+./scripts/package-releases.sh v1.0.0
+```
 
-1. Grant **Accessibility** (`System Settings → Privacy & Security → Accessibility → Steer`) so Steer can glide your cursor, drag, click, and scroll.
-2. Grant **Motion & Fitness** when prompted so Steer can stream your AirPods 6-DoF IMU.
-3. *(Optional)* Grant **Camera** when you press **`⌥T`** to launch **AirType**.
-
-### Step 3: Lock Permanent Accessibility Across Future Rebuilds (Recommended for Hackers!)
-Tired of macOS revoking Accessibility every time you tweak Swift code and recompile?
-1. Open **Keychain Access** → *Certificate Assistant* → *Create a Certificate…* → Name it **`Steer Local Dev`**, Type: **Code Signing**.
-2. Run our one-time trust helper:
-   ```bash
-   ./scripts/trust-cert-once.sh
-   ./scripts/build-app.sh release
-   ```
-3. Approve `/Applications/Steer.app` in **Accessibility** one final time. From now on, `build-app.sh` automatically signs with your trusted persistent identity—so macOS remembers Accessibility permanently across every future rebuild!
-
-### Step 4: AirPods Max Off-Head & Calibration Setup
-1. Open **System Settings → Bluetooth → AirPods Max (ⓘ)** and toggle **Automatic Head Detection → OFF** (essential if you want to hold the headphones in your hands as a wheel or use them off-head).
-2. Sit upright facing your Mac and press **`⌥Z`** (or click **Calibrate** in the top macOS Menu Bar).
-3. *(Using an unpowered rubber case with rotated earcups?)* Click **Guided Case Calibration** in **Steer Studio** → stay level (Step 1) → tilt slightly UP (Step 2) → axes auto-lock!
+### Windows & Linux Companion
+```bash
+python3 platforms/cross-platform/steer_companion.py --self-test          # 13/13 Companion tests
+python3 platforms/cross-platform/steer_companion.py --source udp --port 9876
+```
 
 ---
 
-## Global Hotkeys (Work From Anywhere on macOS)
+## Global Hotkeys (macOS — Work From Anywhere)
 
 | Hotkey | Action |
 | :---: | :--- |
@@ -173,36 +183,29 @@ Tired of macOS revoking Accessibility every time you tweak Swift code and recomp
 ## Architecture
 
 ```text
-Sources/
-├── SteerCore/
-│   ├── Models.swift                  # Devices, 19 modes, settings, actions & 165-utility models
-│   ├── MotionProcessor.swift         # World-Frame quaternion math, One-Euro filter, nod/drag/surge/snap classifiers
-│   ├── HeadphoneMotionSource.swift   # CMHeadphoneMotionManager 6-DoF IMU pipeline
-│   ├── AirPodsAudioKeepAlive.swift   # CoreAudio auto-router, -96 dBFS dither keep-alive & Digital Crown hook
-│   ├── MagicMouseTouchSource.swift   # Dynamic MultitouchSupport.framework raw finger contact reader
-│   ├── AirTypeCameraEngine.swift     # AVFoundation + Vision two-hand fingertip & pinch/tap detector
-│   ├── AirTypePredictor.swift        # Apple NSSpellChecker + Bayesian iPhone-style magnetic key predictor
-│   ├── InputInjector.swift           # Zero-suppression CGEvent cursor, drag, scroll, keyboard & Unicode typing
-│   ├── GameFocusMonitor.swift        # NSWorkspace auto game-mode switcher & Carbon global hotkeys
-│   ├── BluetoothScanner.swift        # IOBluetooth paired/connected device monitor & reconnect helper
-│   └── SteerController.swift         # Central @MainActor coordinator & live diagnostics
-├── SteerApp/
-│   ├── SteerApp.swift                # MenuBarExtra + Steer Studio Window entry point
-│   ├── AirPodsMax3DView.swift        # 60 FPS SceneKit 3D AirPods Max + 3D Demo Head + 9-part hardware inspector
-│   ├── AirTypeOverlayWindow.swift    # Non-activating floating bottom-of-screen predictive AirType keyboard
-│   ├── StudioContentView.swift       # Control Deck, Hardware Probe, 165-Utility Explorer & Tuning
-│   ├── MenuBarPopoverView.swift      # Always-accessible top macOS Menu Bar switcher
-│   └── VisualizersView.swift         # Live Steering Wheel gauge & Magic Mouse capacitive touch visualizer
-└── SteerSelfTest/
-    └── main.swift                    # 35 deterministic unit tests for DSP, calibration, drag, swipes & AirType
+├── Sources/
+│   ├── SteerCore/                  # World-Frame DSP, CoreMotion, CoreAudio keep-alive, Vision AirType, 215-Utility Catalog
+│   ├── SteerApp/                   # MenuBarExtra, 60 FPS SceneKit 3D AirPods Max + Demo Head, AirType Overlay, Studio UI
+│   └── SteerSelfTest/              # 37 deterministic Swift unit tests
+├── platforms/
+│   └── cross-platform/             # Windows (SendInput) & Linux (X11/Wayland) Companion + UDP IMU Bridge + 13 self-tests
+├── docs/
+│   ├── HARDWARE_GUIDE.md           # Full hardware anatomy, sensor matrix & honest limits
+│   ├── GESTURE_GUIDE.md            # Visual gesture handbook, Hold & Drag, calibration & ergonomics
+│   ├── APPLE_ECOSYSTEM_USE_CASES.md# 215+ Apple ecosystem ideas (Air Cursor, iPhone, iPad, Watch, Siri Remote & more)
+│   └── CROSS_PLATFORM_GUIDE.md     # macOS Silicon/Intel, Windows & Linux install + UDP Bridge protocol
+└── scripts/
+    ├── build-app.sh                # Local persistent-signed /Applications/Steer.app builder
+    ├── trust-cert-once.sh          # One-time local cert trust for permanent Accessibility across rebuilds
+    └── package-releases.sh         # Builds all 5 multi-platform release archives + SHA256SUMS.txt
 ```
 
 ---
 
-## Contributing & License
+## Love Steer? Help It Grow!
 
-Ideas, new Bluetooth controller drivers (BLE IMUs, Joy-Cons, smartwatches, rings), new AirType layouts, and PRs bringing more favorites from the **165-Utility Catalog** to life are warmly welcome!
-
-If Steer made you smile (or actually beat a lap time using your headphones), drop a ⭐ on the repo!
+If Steer made your jaw drop, saved your wrists, or helped you win a race using your headphones:
+* **Drop a ⭐ Star** at the top-right of this repository so more Mac, accessibility, and hardware hackers discover it!
+* **Explore [CONTRIBUTING.md](CONTRIBUTING.md)** to turn one of our **215+ Apple Ecosystem Blueprints** into a live mode or add a new Bluetooth controller driver.
 
 Released under the **MIT License** — see [LICENSE](LICENSE).

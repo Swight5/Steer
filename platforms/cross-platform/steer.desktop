@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Steer Companion
+Comment=Hands-Free Air Cursor, Hold & Drag, and Steering Wheel Companion
+Exec=steer-linux.sh
+Terminal=true
+Type=Application
+Categories=Utility;Accessibility;Game;
+Keywords=airpods;imu;cursor;steering;hands-free;

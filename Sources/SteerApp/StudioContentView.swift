@@ -5,7 +5,7 @@ enum StudioSection: String, CaseIterable, Identifiable {
     case device3D = "3D AirPods Max"
     case deck = "Control Deck"
     case probe = "Hardware Probe"
-    case catalog = "165+ Utilities"
+    case catalog = "215+ Utilities"
     case tuning = "Tuning & Setup"
 
     var id: String { rawValue }
@@ -609,9 +609,9 @@ struct StudioContentView: View {
         return VStack(spacing: 12) {
             HStack {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Creative Utility Catalog (165 Ideas • 55 Per Device)")
+                    Text("Creative Utility Catalog (215 Ideas • Full Apple Ecosystem)")
                         .font(.title2.weight(.bold))
-                    Text("Click any LIVE badge to activate that utility immediately.")
+                    Text("Click any LIVE badge to activate immediately — covers AirPods, Magic Mouse, iPhone, iPad, Watch, Trackpad, Siri Remote & Camera.")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
@@ -624,8 +624,9 @@ struct StudioContentView: View {
 
             Picker("Device", selection: $uiState.catalogFilterDevice) {
                 Text("AirPods Max (55)").tag(SteerDeviceKind.airPodsMax)
-                Text("AirPods Pro (55)").tag(SteerDeviceKind.airPodsPro)
+                Text("AirPods Pro / 3 / 4 (55)").tag(SteerDeviceKind.airPodsPro)
                 Text("Magic Mouse (55)").tag(SteerDeviceKind.magicMouse)
+                Text("Apple Ecosystem (50)").tag(SteerDeviceKind.hybrid)
             }
             .pickerStyle(.segmented)
             .padding(.horizontal, 20)
